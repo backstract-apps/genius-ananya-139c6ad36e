@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: genius-ananya-139c6ad36e-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: genius-ananya-139c6ad36e
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

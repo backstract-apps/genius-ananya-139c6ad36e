@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: genius-ananya-139c6ad36e-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-b99aac-coll-d11b3259ded549759d2f8694f5946702/ # e.g. /infallible-naveen-... genius-ananya-139c6ad36e/
+  scaleTargetRef:
+    name: genius-ananya-139c6ad36e-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: genius-ananya-139c6ad36e-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 120 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
